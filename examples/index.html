@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Fine Design · Print proof</title>
+  <link rel="stylesheet" href="./fine-design.css">
+  <link rel="stylesheet" href="./example.css">
+  <script src="./fine-design.js" defer></script>
+  <script src="./example.js" defer></script>
+</head>
+<body>
+  <main class="fd fd-light">
+    <div id="bar"></div>
+    <div class="workspace">
+      <section class="canvas" aria-label="Poster preview">
+        <div class="mat">
+          <svg viewBox="0 0 320 420" role="img" aria-labelledby="poster-name">
+            <title id="poster-name">Orbit study with an orange sun and concentric elliptical paths</title>
+            <rect width="320" height="420" fill="#f1ebd9"/>
+            <circle cx="162" cy="180" r="116" fill="#f36124"/>
+            <g transform="translate(160 182) rotate(-39)" fill="none" stroke="#192b42" stroke-width="2.5">
+              <ellipse rx="208" ry="104"/><ellipse rx="202" ry="96"/><ellipse rx="196" ry="88"/>
+              <ellipse rx="190" ry="80"/><ellipse rx="184" ry="72"/><ellipse rx="178" ry="64"/>
+              <ellipse rx="172" ry="56"/><ellipse rx="166" ry="48"/><ellipse rx="160" ry="40"/>
+              <circle cx="-160" cy="0" r="17" fill="#192b42"/>
+            </g>
+            <g fill="#192b42" font-family="system-ui,sans-serif">
+              <text x="16" y="34" font-size="12" font-weight="700" letter-spacing="2">STUDY 03</text>
+              <text x="14" y="392" font-size="62" font-weight="800" letter-spacing="-4">Orbit</text>
+              <text x="298" y="390" text-anchor="end" font-size="14">Solar series</text>
+            </g>
+          </svg>
+        </div>
+        <div id="lens"></div>
+      </section>
+      <section class="fd-body" aria-label="Proof settings">
+        <div id="theme"></div>
+        <h1>Print proof</h1>
+        <p>Inspect the artwork and mark it as reviewed. Changes last until you reload this page.</p>
+        <div id="item"></div>
+        <div class="fd-hint"><span role="status" id="state"></span><strong>1 of 1</strong></div>
+        <div id="controls"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

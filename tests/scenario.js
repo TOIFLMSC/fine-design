@@ -1,0 +1,31 @@
+// Runs only in an isolated copy of the rendered example.
+;(async () => {
+  const root = document.querySelector('main')
+  const find = selector => root.querySelector(selector)
+  const check = (value, message) => { if (!value) throw new Error(message) }
+  const width = Number(root.dataset.testWidth)
+  root.style.width = width + 'px'
+  check(root.scrollWidth <= width, 'overflow')
+  check(getComputedStyle(find('.fd-head')).display === 'flex', 'styles')
+  const dark = find('[data-fd="segment-1"]')
+  dark.click()
+  check(dark.ariaPressed === 'true' && root.classList.contains('fd-dark'), 'theme')
+  check(getComputedStyle(root).colorScheme === 'dark', 'palette')
+  find('[data-fd="plus"]').click()
+  check(find('output').textContent === '125%', 'zoom')
+  find('[data-fd="center"]').click()
+  check(find('output').textContent === '100%', 'center')
+  const trigger = find('#controls button')
+  trigger.focus()
+  trigger.click()
+  const cancel = find('dialog [data-fd="cancel"]')
+  check(document.activeElement === cancel, 'initial focus')
+  cancel.click()
+  await Promise.resolve()
+  check(!find('dialog') && document.activeElement === trigger && !trigger.disabled, 'cancel')
+  trigger.click()
+  find('dialog [data-fd="action"]').click()
+  await Promise.resolve()
+  check(!find('dialog') && trigger.disabled && find('#state').textContent === 'Reviewed', 'finish')
+  document.body.dataset.testResult = 'passed'
+})().catch(error => { document.body.dataset.testResult = error.message })

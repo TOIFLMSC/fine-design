@@ -1,0 +1,18 @@
+body { margin: 0; }
+main { min-height: 100vh; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: calc(100vh - var(--fd-bar)); }
+.canvas { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 16px; padding: 24px; background: var(--fd-well); }
+.mat { display: grid; place-items: center; overflow: hidden; min-height: 320px; }
+.mat svg { width: min(88%, 48vh); height: auto; box-shadow: 0 12px 40px #1113; transition: transform var(--fd-time); }
+#lens { display: flex; justify-content: center; }
+#lens .fd-zoom { background: var(--fd-surface); }
+h1 { font-size: 24px; letter-spacing: -.035em; margin: 32px 0 0; }
+p { color: var(--fd-secondary); margin: 8px 0 24px; }
+@container (max-width: 760px) {
+  .workspace { grid-template-columns: 100%; }
+  .canvas { padding: 12px; gap: 10px; }
+  .mat { min-height: 220px; }
+  .mat svg { width: min(60%, 33vh); }
+  h1 { margin-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .mat svg { transition: none; } }
